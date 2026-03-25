@@ -5,3 +5,5 @@ Gemfile.lock
 MacCAN.xmind
 bundle
 .vscode
+vendor/bundle
+.bundle/
