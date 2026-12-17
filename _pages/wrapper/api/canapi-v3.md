@@ -5,9 +5,8 @@ toc: true
 toc_sticky: true
 title: CAN Interface API by UV Software
 ---
-CAN&nbsp;API&nbsp;V3 is a wrapper specification by UV&nbsp;Software to have a uniform CAN Interface API for various CAN interfaces from different vendors running under multiple operating systems.
-Due to the fact that the CAN APIs of the different OEMs are not compatible with each other, UV&nbsp;Software has defined a CAN Interface Wrapper specification.
-Its goal is to have a multi-vendor, cross-platform CAN Interface API.
+CAN&nbsp;API&nbsp;V3 is a wrapper specification by UV&nbsp;Software that defines a uniform programming interface for CAN hardware from different vendors across multiple operating systems.
+Its purpose is to facilitate the development of vendor-independent, cross-platform CAN applications.
 
 ## CAN Interface Wrapper Specification
 
@@ -16,19 +15,19 @@ It was developed for use by (simple hand-coded) CANopen applications and migrate
 
 ### CAN API V1
 
-What works on microcontrollers should also work on PC.
+What works on microcontrollers should also work on PCs.
 The interface definition was then used as a wrapper specification for different CAN devices from various vendors: e.g. for IXXAT, PEAK, Vector, Kvaser, and also for Linux-CAN (aka SocketCAN).
 
 ### CAN API V2
 
-Dealing around with 14 virtual Basic-CAN messages boxes and a FIFO upon a virtual Full-CAN message box was a little bit over-engineered and error-prone.
-Version 2 optimized the interface definition to have an easy to use API following an _init-start-read-write-stop-exit_ pattern.
+Managing 14 virtual Basic-CAN message boxes and a FIFO upon a virtual Full-CAN message box was a little bit over-engineered and error-prone.
+Version 2 optimized the interface definition to have an easy-to-use API following an _init-start-read-write-stop-exit_ pattern.
 
 ### CAN API V3
 
-Version 3 is the latest adaption of the CAN API wrapper specification.
-As new features it supports CAN FD long frames and fast frames, selectable operation-modes, blocking-read, and is multi-channel capable.
-Additionally it provides companion modules for bit-rate conversion and message formatting.
+Version 3 is the latest revision of the CAN Interface API specification.
+It introduces support for CAN FD, including long frames and higher data bit rates, selectable operating modes, blocking read operations, and multi-channel operation.
+Companion modules are provided for bit-rate conversion and CAN message formatting.
 
 ## CAN Interface API, Version 3
 
@@ -38,13 +37,15 @@ Additionally it provides companion modules for bit-rate conversion and message f
 
 In case of doubt the source code:
 {% include figure image_path="/assets/images/canapi_c_api.png" alt="CAN API V3 (C API)" caption="CAN API V3 C Interface (Copyright &copy; 2004-2023 by UV Software, Berlin)" %}
-A generic documentation of the CAN API V3 application programming interface can be found [here](https://uv-software.github.io/CANAPI-Docs). 
 
+### Documentation
+
+The CAN API V3 reference documentation is available [here](https://uv-software.github.io/CANAPI-Docs). 
 
 ### SDKs
 
-The macOS driver libraries come with a CAN&nbsp;API&nbsp;V3 compatible API in the SDK,
-or alternatively wrapper libraries are available as separate SDKs for macOS as well as for Windows.
+CAN API V3 is available either as an integral part of a native macOS driver library or through a wrapper library for a vendor-specific CAN API.
+The following table lists the available SDKs for macOS and Windows.
 
 | CAN&nbsp;API&nbsp;V3 SDK | macOS<sup>&reg;</sup><br/>Driver Library | macOS<sup>&reg;</sup><br/>Wrapper Library | Windows<sup>&reg;</sup><br/>Wrapper Library |
 |:-------------- |:--------------------:|:---------------------:|:-----------------------:|
@@ -52,4 +53,4 @@ or alternatively wrapper libraries are available as separate SDKs for macOS as w
 | [TouCAN USB Interfaces](/wrapper/RusokuCAN/) | :heavy_check_mark: | (:heavy_check_mark:)<sup>*</sup> | :x: |
 | [CAN Leaf Interfaces](/wrapper/KvaserCAN/)   | :heavy_check_mark: | (:heavy_check_mark:)<sup>*</sup> | :heavy_check_mark: |
 
-_<sup>*)</sup> The wrapper API is included in the SDK of the driver library._
+_<sup>*)</sup> The CAN API V3 interface is included in the driver library SDK. No separate wrapper SDK is required._
